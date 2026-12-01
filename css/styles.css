@@ -527,7 +527,8 @@ a {
   text-underline-offset: 0.18em;
 }
 
-.card-cta {
+.card-cta,
+.section-white .card-cta {
   background: var(--river);
   border-color: var(--river);
   color: var(--paper);
@@ -539,7 +540,8 @@ a {
   color: var(--paper);
 }
 
-.card-cta:hover {
+.card-cta:hover,
+.section-white .card-cta:hover {
   background: var(--river-deep);
   border-color: var(--river-deep);
 }
@@ -560,6 +562,21 @@ a {
   color: var(--river);
   font-size: 1rem;
   max-width: none;
+}
+
+.cta-band {
+  padding: 2.25rem 0;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.cta-band h2 {
+  margin-bottom: 1rem;
+}
+
+.cta-band .actions {
+  margin: 0;
 }
 
 .inline-cta {
@@ -911,6 +928,17 @@ button,
     grid-template-columns: 1fr 1fr 1fr;
   }
 
+  .cta-band .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+  }
+
+  .cta-band h2 {
+    margin: 0;
+  }
+
   .form-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -977,8 +1005,15 @@ button,
 
 @media (max-width: 799px) {
   .header-cta {
+    flex: 1 1 auto;
+    min-width: 0;
     margin-left: auto;
     order: 2;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.875rem;
+    line-height: 1.15;
+    white-space: normal;
+    text-align: center;
   }
 
   .nav-toggle {
