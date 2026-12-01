@@ -30,7 +30,7 @@ What to try:
 - **Book a 20-minute project call** and **Email Michael**.
 - Submit an empty brief and confirm the form names the missing fields. Fill it and choose **Send the brief**. Your email app should open a message to michael.brown@baacinc.com. If it does not, use **Copy brief**.
 - Reload the page before sending. The draft should still be there. **Clear draft** removes it.
-- Narrow the window, or use a phone. The menu becomes a button beside the monogram, and after you scroll past the hero a bar offers **Book a 20-minute project call**.
+- Narrow the window, or use a phone. The menu becomes a button beside the BAACINC wordmark, and after you scroll past the hero a bar offers **Book a 20-minute project call**.
 
 Check the markup with:
 
@@ -45,7 +45,7 @@ npm run validate
 | `index.html` | The site |
 | `404.html` | Missing-page message |
 | `css/styles.css`, `js/site.js` | Layout and behaviour |
-| `assets/` | Portrait, engagement image, monogram, share card |
+| `assets/` | Portrait, engagement image, Site Lines wordmark, share card |
 | `robots.txt`, `sitemap.xml` | Search engines |
 | `CNAME` | Records the intended domain, `www.baacinc.com` |
 | `.github/workflows/` | Checks, and a Pages deploy that is not turned on |
