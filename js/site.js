@@ -25,6 +25,35 @@
     initForm();
     initNotes(closeNav);
     initCallbar();
+    initGalleries();
+  }
+
+  function initGalleries() {
+    var galleries = document.querySelectorAll("[data-gallery]");
+    Array.prototype.forEach.call(galleries, function (gallery) {
+      var open = gallery.querySelector(".feature-open");
+      var photo = gallery.querySelector(".feature-photo");
+      var caption = gallery.querySelector(".feature-caption");
+      var buttons = gallery.querySelectorAll(".feature-thumb");
+      Array.prototype.forEach.call(buttons, function (button) {
+        button.addEventListener("click", function () {
+          if (!photo || !open) return;
+          photo.src = button.getAttribute("data-src");
+          photo.alt = button.getAttribute("data-alt");
+          photo.width = button.getAttribute("data-width");
+          photo.height = button.getAttribute("data-height");
+          open.href = button.getAttribute("data-src");
+          if (caption) {
+            var text = button.getAttribute("data-caption") || "";
+            caption.textContent = text;
+            caption.hidden = text === "";
+          }
+          Array.prototype.forEach.call(buttons, function (item) {
+            item.setAttribute("aria-pressed", item === button ? "true" : "false");
+          });
+        });
+      });
+    });
   }
 
   function initCallbar() {
