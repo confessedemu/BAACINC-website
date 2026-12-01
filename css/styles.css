@@ -504,7 +504,7 @@ a {
 }
 
 .carousel-viewport {
-  background: var(--linen);
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
@@ -530,7 +530,7 @@ a {
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-  background: var(--linen);
+  background: var(--white);
 }
 
 .carousel-slide figcaption {
