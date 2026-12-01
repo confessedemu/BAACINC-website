@@ -215,18 +215,22 @@ a {
   flex: none;
   min-width: 96px;
   padding: 0.15rem 0;
+  overflow: visible;
+  color: #a04a22;
   text-decoration: none;
 }
 
 .site-lines {
   display: block;
   min-width: 96px;
-  color: var(--rust);
-  font-family: Raleway, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow: visible;
+  color: #a04a22;
+  font-family: Raleway, system-ui, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 1.375rem;
   font-weight: 600;
+  font-synthesis: weight;
   letter-spacing: 0;
-  line-height: 1;
+  line-height: 1.15;
   white-space: nowrap;
 }
 
@@ -374,17 +378,16 @@ a {
   border: 1px solid var(--river);
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--linen);
-  aspect-ratio: 1;
+  background: var(--paper);
 }
 
 .hero-media img {
   display: block;
   width: 100%;
-  height: 100%;
-  aspect-ratio: 1;
+  height: auto;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: center;
+  object-position: center 18%;
 }
 
 .button {
@@ -496,19 +499,32 @@ a {
   margin: 0 0 1.25rem;
 }
 
-.feature-frame {
-  margin: 0 0 0.75rem;
+.carousel {
+  margin: 0;
 }
 
-.feature-open {
-  display: block;
+.carousel-viewport {
   background: var(--linen);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.carousel-slide {
+  display: none;
+  margin: 0;
+}
+
+.carousel-slide.is-active {
+  display: block;
+}
+
+.carousel-slide a {
+  display: block;
   text-decoration: none;
 }
 
-.feature-photo {
+.carousel-slide img {
   display: block;
   width: 100%;
   height: auto;
@@ -517,45 +533,70 @@ a {
   background: var(--linen);
 }
 
-.feature-caption {
-  margin: 0.45rem 0 0;
+.carousel-slide figcaption {
+  margin: 0;
+  padding: 0.45rem 0.7rem 0.55rem;
   color: var(--muted);
   font-size: 0.95rem;
 }
 
-.feature-caption[hidden] {
+.carousel-controls {
   display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin: 0.45rem 0 0.35rem;
 }
 
-.feature-thumbs {
+html.js .carousel-controls {
+  display: flex;
+}
+
+.carousel-prev,
+.carousel-next {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--river);
+  font: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel-dots {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 0.65rem;
+  justify-content: center;
+  gap: 0.15rem;
 }
 
-.feature-thumb {
-  display: block;
-  width: 4.75rem;
+.carousel-dot {
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--linen);
+  border: 0;
+  background: transparent;
   cursor: pointer;
-  overflow: hidden;
 }
 
-.feature-thumb[aria-pressed="true"] {
-  border-color: var(--river);
-  box-shadow: inset 0 0 0 1px var(--river);
-}
-
-.feature-thumb img {
+.carousel-dot::before {
+  content: "";
   display: block;
-  width: 100%;
-  height: 3.4rem;
-  object-fit: contain;
-  background: var(--linen);
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: auto;
+  border: 1px solid var(--river);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.carousel-dot[aria-current="true"]::before {
+  background: var(--river);
 }
 
 .feature-files {
@@ -952,8 +993,9 @@ textarea {
   color: var(--paper);
 }
 
+.site-footer .brand,
 .site-footer .site-lines {
-  color: var(--paper);
+  color: #f4eee4;
 }
 
 .footer-bar {
@@ -1055,6 +1097,10 @@ button,
     justify-self: end;
   }
 
+  .hero-media img {
+    aspect-ratio: 4 / 5;
+  }
+
   .cards-services {
     grid-template-columns: 1fr 1fr 1fr;
   }
@@ -1065,12 +1111,8 @@ button,
   }
 
   .about-grid {
-    grid-template-columns: 38% minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
-  }
-
-  .about-figure {
-    max-width: none;
   }
 
   .contact-grid {

@@ -33,7 +33,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html 404.html robots.txt sitemap.xml CNAME _site/
-          cp -R css js assets _site/
+          cp -R css js assets fonts _site/
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

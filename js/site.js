@@ -25,34 +25,73 @@
     initForm();
     initNotes(closeNav);
     initCallbar();
-    initGalleries();
+    initCarousels();
   }
 
-  function initGalleries() {
-    var galleries = document.querySelectorAll("[data-gallery]");
-    Array.prototype.forEach.call(galleries, function (gallery) {
-      var open = gallery.querySelector(".feature-open");
-      var photo = gallery.querySelector(".feature-photo");
-      var caption = gallery.querySelector(".feature-caption");
-      var buttons = gallery.querySelectorAll(".feature-thumb");
-      Array.prototype.forEach.call(buttons, function (button) {
-        button.addEventListener("click", function () {
-          if (!photo || !open) return;
-          photo.src = button.getAttribute("data-src");
-          photo.alt = button.getAttribute("data-alt");
-          photo.width = button.getAttribute("data-width");
-          photo.height = button.getAttribute("data-height");
-          open.href = button.getAttribute("data-src");
-          if (caption) {
-            var text = button.getAttribute("data-caption") || "";
-            caption.textContent = text;
-            caption.hidden = text === "";
-          }
-          Array.prototype.forEach.call(buttons, function (item) {
-            item.setAttribute("aria-pressed", item === button ? "true" : "false");
-          });
+  function initCarousels() {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var carousels = document.querySelectorAll("[data-carousel]");
+    Array.prototype.forEach.call(carousels, function (root) {
+      var slides = root.querySelectorAll(".carousel-slide");
+      var dots = root.querySelectorAll(".carousel-dot");
+      var prev = root.querySelector(".carousel-prev");
+      var next = root.querySelector(".carousel-next");
+      if (!slides.length) return;
+      var index = 0;
+      var timer = null;
+      var interval = parseInt(root.getAttribute("data-interval") || "5000", 10);
+      if (!interval || interval < 1000) interval = 5000;
+
+      function show(nextIndex) {
+        index = (nextIndex + slides.length) % slides.length;
+        Array.prototype.forEach.call(slides, function (slide, item) {
+          slide.classList.toggle("is-active", item === index);
+        });
+        Array.prototype.forEach.call(dots, function (dot, item) {
+          if (item === index) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+      }
+
+      function stop() {
+        if (timer) window.clearInterval(timer);
+        timer = null;
+      }
+
+      function start() {
+        stop();
+        if (reduce || slides.length < 2) return;
+        timer = window.setInterval(function () {
+          show(index + 1);
+        }, interval);
+      }
+
+      show(0);
+      if (prev) {
+        prev.addEventListener("click", function () {
+          show(index - 1);
+          start();
+        });
+      }
+      if (next) {
+        next.addEventListener("click", function () {
+          show(index + 1);
+          start();
+        });
+      }
+      Array.prototype.forEach.call(dots, function (dot, item) {
+        dot.addEventListener("click", function () {
+          show(item);
+          start();
         });
       });
+      root.addEventListener("mouseenter", stop);
+      root.addEventListener("mouseleave", start);
+      root.addEventListener("focusin", stop);
+      root.addEventListener("focusout", function (event) {
+        if (!root.contains(event.relatedTarget)) start();
+      });
+      start();
     });
   }
 
