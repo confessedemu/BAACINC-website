@@ -546,14 +546,15 @@ a {
 
 .carousel-slide a {
   display: block;
+  aspect-ratio: 4 / 3;
+  background: var(--white);
   text-decoration: none;
 }
 
 .carousel-slide img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: contain;
   background: var(--white);
 }
@@ -563,6 +564,10 @@ a {
   padding: 0.45rem 0.7rem 0.55rem;
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+.feature-card > h3 {
+  margin-bottom: 0.75rem;
 }
 
 .carousel-controls {
@@ -1235,6 +1240,7 @@ button,
 
   .nav-toggle {
     display: inline-flex;
+    margin-left: auto;
     order: 3;
   }
 
