@@ -46,12 +46,19 @@ npm run validate
 | `404.html` | Missing-page message |
 | `css/styles.css`, `js/site.js` | Layout and behaviour |
 | `assets/` | Portrait, engagement image, Site Lines wordmark, share card |
+| `projects/` | Unlisted project pages, reached by a direct link or QR code |
 | `robots.txt`, `sitemap.xml` | Search engines |
 | `CNAME` | Records the intended domain, `www.baacinc.com` |
 | `.github/workflows/` | Checks, and a Pages deploy that is not turned on |
 | `docs/HOSTING-AND-DOMAIN.md` | How to publish, when you are ready |
 | `docs/MAINTENANCE.md` | What to look at through the year |
 | `SECURITY.md` | How the site is locked down, and how to report a problem |
+
+## Unlisted project pages
+
+A page under `projects/<slug>/` is for a direct link or a QR code. It is not in the navigation, the home page, the footer, or `sitemap.xml`. Each page carries `<meta name="robots" content="noindex, nofollow">`. `robots.txt` does not disallow `/projects/`, because a blocked crawler never sees that tag.
+
+To add one, copy `projects/cmcl-rink/` to `projects/<slug>/` and copy `assets/projects/cmcl-rink/` to `assets/projects/<slug>/`. Swap the title, the summary, the images, and the survey link. Keep the robots tag, and do not link the new page from the rest of the site.
 
 ## Deploy
 
