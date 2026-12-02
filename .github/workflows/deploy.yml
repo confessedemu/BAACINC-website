@@ -49,3 +49,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      # The Pages custom domain is a GitHub setting, not a DNS record.
+      # It was left on www.baacinc.com, so github.io redirected to Wix.
+      # Clear that setting after each deploy. The CNAME file stays in the
+      # repo for the later cutover and is not part of this artifact.
+      - name: Keep github.io on this site until DNS moves
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=$(curl -sS -o /tmp/pages.json -w "%{http_code}" -X PUT \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/pages" \
+            -d '{"build_type":"workflow","cname":null}')
+          echo "pages update status ${code}"
+          sed -E 's/ghs_[A-Za-z0-9_]+/[token]/g; s/"cname":.*/"cname": (see status)/' /tmp/pages.json
+          test "$code" = "200" -o "$code" = "204"
