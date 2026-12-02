@@ -1,6 +1,7 @@
-# Prepared only. This workflow does not enable GitHub Pages.
-# The owner turns Pages on later, in Settings → Pages → Source: GitHub Actions.
-# configure-pages is left at its default, which does not enable Pages.
+# Publishes the site with GitHub Actions.
+# CNAME stays in the repo for the later baacinc.com cutover, but it is not
+# copied into the Pages artifact. Publishing it now would send the github.io
+# address to the current Wix site. DNS is unchanged.
 
 name: Deploy GitHub Pages
 
@@ -32,8 +33,8 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir -p _site
-          cp index.html 404.html robots.txt sitemap.xml CNAME _site/
-          cp -R css js assets _site/
+          cp index.html 404.html robots.txt sitemap.xml _site/
+          cp -R css js assets fonts _site/
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

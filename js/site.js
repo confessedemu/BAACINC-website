@@ -22,9 +22,91 @@
   function init() {
     initYear();
     var closeNav = initNav();
-    var openBrief = initForm();
-    initServices(openBrief, closeNav);
+    initForm();
     initNotes(closeNav);
+    initCallbar();
+    initCarousels();
+  }
+
+  function initCarousels() {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var carousels = document.querySelectorAll("[data-carousel]");
+    Array.prototype.forEach.call(carousels, function (root) {
+      var slides = root.querySelectorAll(".carousel-slide");
+      var dots = root.querySelectorAll(".carousel-dot");
+      var prev = root.querySelector(".carousel-prev");
+      var next = root.querySelector(".carousel-next");
+      if (!slides.length) return;
+      var index = 0;
+      var timer = null;
+      var interval = parseInt(root.getAttribute("data-interval") || "5000", 10);
+      if (!interval || interval < 1000) interval = 5000;
+
+      function show(nextIndex) {
+        index = (nextIndex + slides.length) % slides.length;
+        Array.prototype.forEach.call(slides, function (slide, item) {
+          slide.classList.toggle("is-active", item === index);
+        });
+        Array.prototype.forEach.call(dots, function (dot, item) {
+          if (item === index) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+      }
+
+      function stop() {
+        if (timer) window.clearInterval(timer);
+        timer = null;
+      }
+
+      function start() {
+        stop();
+        if (reduce || slides.length < 2) return;
+        timer = window.setInterval(function () {
+          show(index + 1);
+        }, interval);
+      }
+
+      show(0);
+      if (prev) {
+        prev.addEventListener("click", function () {
+          show(index - 1);
+          start();
+        });
+      }
+      if (next) {
+        next.addEventListener("click", function () {
+          show(index + 1);
+          start();
+        });
+      }
+      Array.prototype.forEach.call(dots, function (dot, item) {
+        dot.addEventListener("click", function () {
+          show(item);
+          start();
+        });
+      });
+      root.addEventListener("mouseenter", stop);
+      root.addEventListener("mouseleave", start);
+      root.addEventListener("focusin", stop);
+      root.addEventListener("focusout", function (event) {
+        if (!root.contains(event.relatedTarget)) start();
+      });
+      start();
+    });
+  }
+
+  function initCallbar() {
+    var hero = document.querySelector(".hero");
+    if (!hero || !("IntersectionObserver" in window)) {
+      document.body.classList.add("show-callbar");
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        document.body.classList.toggle("show-callbar", !entry.isIntersecting);
+      });
+    }, { threshold: 0 });
+    observer.observe(hero);
   }
 
   function initYear() {
@@ -91,71 +173,6 @@
     });
   }
 
-  function initServices(openBrief, closeNav) {
-    var root = document.querySelector("[data-services]");
-    if (!root) return;
-    var list = root.querySelector("[data-tablist]");
-    var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-tab]"));
-    var panels = Array.prototype.slice.call(root.querySelectorAll("[data-panel]"));
-    if (!list || !tabs.length) return;
-
-    list.setAttribute("role", "tablist");
-    list.setAttribute("aria-label", "Service areas");
-    list.setAttribute("aria-orientation", "vertical");
-
-    function select(index, moveFocus) {
-      tabs.forEach(function (tab, i) {
-        var on = i === index;
-        tab.setAttribute("aria-selected", on ? "true" : "false");
-        tab.tabIndex = on ? 0 : -1;
-        panels[i].classList.toggle("is-active", on);
-      });
-      if (moveFocus) tabs[index].focus();
-      if (window.matchMedia("(max-width: 799px)").matches && panels[index].scrollIntoView) {
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        panels[index].scrollIntoView({
-          behavior: reduce ? "auto" : "smooth",
-          block: "nearest"
-        });
-      }
-    }
-
-    tabs.forEach(function (tab, index) {
-      tab.setAttribute("role", "tab");
-      tab.setAttribute("aria-controls", panels[index].id);
-      tab.setAttribute("aria-selected", index === 0 ? "true" : "false");
-      tab.tabIndex = index === 0 ? 0 : -1;
-      panels[index].setAttribute("role", "tabpanel");
-      panels[index].setAttribute("aria-labelledby", tab.id);
-      tab.addEventListener("click", function () {
-        select(index, false);
-      });
-      tab.addEventListener("keydown", function (event) {
-        var next = null;
-        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-          next = (index + 1) % tabs.length;
-        } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
-          next = (index - 1 + tabs.length) % tabs.length;
-        } else if (event.key === "Home") {
-          next = 0;
-        } else if (event.key === "End") {
-          next = tabs.length - 1;
-        }
-        if (next === null) return;
-        event.preventDefault();
-        select(next, true);
-      });
-    });
-
-    root.addEventListener("click", function (event) {
-      var ask = event.target.closest("[data-ask]");
-      if (!ask || !openBrief) return;
-      event.preventDefault();
-      if (closeNav) closeNav();
-      openBrief(ask.getAttribute("data-ask"));
-    });
-  }
-
   function initForm() {
     var form = document.getElementById("brief");
     if (!form) return function () {};
@@ -216,7 +233,7 @@
 
     function serviceLabel() {
       var select = field("brief-service");
-      if (!select || select.selectedIndex < 0) return "";
+      if (!select || !select.value || select.selectedIndex < 0) return "Not given";
       return select.options[select.selectedIndex].text.replace(/\s+/g, " ").trim();
     }
 
@@ -263,8 +280,6 @@
           ? "Enter a phone number with at least 7 digits, or leave it blank."
           : ""
       );
-
-      add("brief-service", field("brief-service").value ? "" : "Choose the service this note is about.");
 
       var message = field("brief-message").value.trim();
       add(
