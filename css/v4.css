@@ -365,3 +365,55 @@ body.show-callbar {
   margin-right: auto;
   margin-left: auto;
 }
+
+/* ==========================================================================
+   QA fixes (2 Dec, after independent QA of the preview)
+   ========================================================================== */
+
+/* 12. Header, 800 to 859px: "How it works" wrapped onto two lines and the long
+   header button crowded the nav. Keep the links on one line, and let the
+   hero's own buttons carry the call to action until there is room. */
+.primary-nav a {
+  white-space: nowrap;
+}
+
+@media (min-width: 800px) and (max-width: 859px) {
+  .header-cta {
+    display: none;
+  }
+}
+
+/* 13. "At a glance" strip on phones (719px and down): the old rule made the last
+   item span both columns, which left "2018" alone. Four items sit in a 2 x 2. */
+@media (max-width: 719px) {
+  .trust li:last-child {
+    grid-column: auto;
+  }
+}
+
+/* 14. "Full credentials" summary: 44px tap target. It stays a list item
+   (not flex) so the disclosure triangle still shows. */
+.creds summary {
+  min-height: 2.75rem;
+  line-height: 2.75rem;
+}
+
+/* 15. Short pages (404): keep the footer at the bottom of the window. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* 16. Hero photo on tablets (600 to 959px): the card ran the full width of the
+   page, about 780px wide and 1,040px tall. Cap it near the phone-to-desktop
+   size. The image `sizes` hint in index.html matches this width. */
+@media (min-width: 600px) and (max-width: 959px) {
+  .hero-media {
+    max-width: 26rem;
+  }
+}
