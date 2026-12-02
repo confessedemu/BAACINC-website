@@ -1,0 +1,367 @@
+/* ==========================================================================
+   Hero follow-up (v4), for the 2 Dec content package layout.
+   Loads after css/styles.css. Adds one token (--ink). The four-step
+   "From policy to permit" band is not touched.
+   1. Bigger, bolder Ink wordmark
+   2. "Explore services" hero tag, as a link
+   3. "Ways Michael can help" Services strip (replaces the old Services section)
+   4. Tablet header fix
+   ========================================================================== */
+
+:root {
+  --ink: #16212C;
+}
+
+/* 1. Wordmark: Plus Jakarta Sans ExtraBold in Ink. No box, lines or ticks.
+   The font is already self-hosted for the headings. */
+.brand,
+.site-lines {
+  color: var(--ink);
+}
+
+.site-lines {
+  min-width: 128px;
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-synthesis: none;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+@media (max-width: 799px) {
+  .site-lines {
+    min-width: 0;
+    font-size: 1.5rem;
+  }
+}
+
+/* The footer is dark, so its wordmark stays light. */
+.site-footer .brand,
+.site-footer .site-lines {
+  color: var(--sky-100);
+}
+
+/* 4. Tablet widths (800 to 959px): the full nav, the bigger wordmark and the long
+   call button do not fit on one row. The same call button is right below in the
+   hero, so the header copy steps aside until there is room (960px and up). */
+@media (min-width: 800px) and (max-width: 959px) {
+  .header-cta {
+    display: none;
+  }
+}
+
+/* 2. Hero action button (was the yellow tag). A real secondary button:
+   Marigold pill, Ink text (8.67:1), arrow in a small Ink disc, 44px high, shown at
+   every width. It stays smaller and lighter than the sky-blue "Book a 20-minute
+   project call" button (48px, solid blue, full width on phones), so the call
+   button remains the main action. */
+a.hero-tag {
+  position: absolute;
+  z-index: 2;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: calc(100% - 1.7rem);
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.35rem 0.4rem 0.35rem 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--marigold);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(22, 33, 44, 0.28);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+@media (min-width: 960px) {
+  a.hero-tag {
+    left: 1rem;
+    bottom: 1.15rem;
+    max-width: calc(100% - 2rem);
+  }
+}
+
+a.hero-tag .arrow-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--marigold);
+  transition: transform 0.15s ease;
+}
+
+a.hero-tag .arrow {
+  display: block;
+}
+
+a.hero-tag:hover {
+  background: #e5a11f;           /* deeper Marigold; Ink on it is 7.34:1 */
+  color: var(--ink);
+  box-shadow: 0 6px 16px rgba(22, 33, 44, 0.34);
+  transform: translateY(-1px);
+}
+
+a.hero-tag:hover .arrow-disc {
+  transform: translateX(2px);
+}
+
+a.hero-tag:active {
+  background: #d4931a;           /* pressed; Ink on it is 6.2:1 */
+  box-shadow: 0 1px 4px rgba(22, 33, 44, 0.3);
+  transform: none;
+}
+
+/* The button sits on a dark coat, so focus is a white ring outside the Ink border. */
+a.hero-tag:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--white), 0 2px 8px rgba(22, 33, 44, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.hero-tag:hover,
+  a.hero-tag:hover .arrow-disc {
+    transform: none;
+  }
+}
+
+/* 3. Services strip. It sits right under the four-step band. The hero already
+   has bottom padding, so the strip needs none on top. The band above is white;
+   the strip is sky, with white cards, so the two read as different things. */
+.services-strip {
+  padding-top: 0;
+}
+
+.services-strip .card {
+  background: var(--white);
+}
+
+.services-strip .card-link {
+  text-underline-offset: 0.18em;
+}
+
+/* ==========================================================================
+   v4 additions
+   ========================================================================== */
+
+/* 5. Services strip, four services. Strongest, most repeatable work first.
+   One column on phones, 2 x 2 on tablets, one row of four on wide screens. */
+.services-strip .cards-services {
+  gap: 1rem;
+}
+
+.services-strip .cards-services .card {
+  min-height: 0;
+  padding: 1.5rem 1.35rem 1.35rem;
+}
+
+.services-strip .card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1875rem;
+}
+
+.services-strip .card p {
+  margin-bottom: 1.1rem;
+}
+
+.services-strip .card .card-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.services-strip .card .card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.services-strip .arrow {
+  display: block;
+  flex: none;
+  transition: transform 0.15s ease;
+}
+
+.services-strip .card-link:hover .arrow {
+  transform: translateX(3px);
+}
+
+@media (min-width: 1100px) {
+  .services-strip .cards-services {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1099px) {
+  .services-strip .cards-services {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The closing line under the cards: a text link, not a fifth card. */
+.services-more {
+  margin: 1.5rem 0 0;
+  font-weight: 600;
+}
+
+.services-more a,
+.inline-cta a {
+  display: inline-block;
+  padding: 0.65rem 0;
+  color: var(--sky-600);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.services-more .arrow,
+.inline-cta .arrow {
+  display: inline-block;
+  margin-left: 0.3rem;
+  vertical-align: -0.12em;
+  transition: transform 0.15s ease;
+}
+
+.services-more a:hover .arrow,
+.inline-cta a:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* 6. Hero photo. The new headshots are grey-backed, so the card gets a soft
+   Sky 100 plate behind it. It lifts the photo off the Sky 50 page without any
+   lines. On photos with a tie, the button moves to the right so it never
+   covers the tie (hero-media photo-1, photo-3). */
+.hero-media::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 12px -12px -12px 12px;
+  border-radius: 22px;
+  background: var(--sky-100);
+}
+
+@media (min-width: 960px) {
+  .hero-media::before {
+    inset: 14px -14px -14px 14px;
+    border-radius: 30px;
+  }
+}
+
+.hero-media img {
+  background: var(--sky-100);
+}
+
+/* Photos 1 and 3 have a tie that runs to the bottom edge of the card, so the
+   button hangs over the bottom edge (half on the photo, half below it) at the
+   right, clear of the face, chin and tie. */
+.hero-media.photo-1 a.hero-tag,
+.hero-media.photo-3 a.hero-tag {
+  left: auto;
+  right: 0.85rem;
+  bottom: -1.375rem;
+}
+
+.hero-media.photo-1,
+.hero-media.photo-3 {
+  margin-bottom: 1.75rem;
+}
+
+@media (min-width: 960px) {
+  .hero-media.photo-1 a.hero-tag,
+  .hero-media.photo-3 a.hero-tag {
+    right: 1rem;
+    bottom: -1.375rem;
+  }
+
+  .hero-media.photo-1,
+  .hero-media.photo-3 {
+    margin-bottom: 0;
+  }
+}
+
+/* 7. Header button is now "Send a project brief" (shorter, so it fits at 800px
+   and up). It replaces the v3 rule that hid the call button at 800 to 959px. */
+@media (min-width: 800px) and (max-width: 959px) {
+  .header-cta {
+    display: inline-flex;
+  }
+}
+
+/* 8. The phone call bar is gone, so no space is reserved for it. */
+body.show-callbar {
+  padding-bottom: 0;
+}
+
+/* 9. Section rhythm now that the mid-page call band and the Approach section
+   are gone: Work (sky), About (white), Community (sky), Contact (white). */
+#community.section-white {
+  background: transparent;
+}
+
+#community.section-white .card,
+#community.section-white .step {
+  background: var(--white);
+}
+
+/* 10. About portrait, from the second headshot. */
+@media (min-width: 960px) {
+  .about-grid {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+.about-figure {
+  position: relative;
+  max-width: 14rem;
+}
+
+@media (min-width: 960px) {
+  .about-figure {
+    max-width: 16rem;
+  }
+}
+
+.about-figure .portrait {
+  position: relative;
+  z-index: 1;
+  border-color: var(--sky-200);
+  border-radius: 20px;
+  background: var(--sky-100);
+  object-position: center 8%;
+}
+
+.about-figure::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 10px -10px -10px 10px;
+  border-radius: 20px;
+  background: var(--sky-100);
+}
+
+/* 11. Centre the "at a glance" strip. `.trust ul { margin: 0 }` in styles.css
+   overrides the auto side margins from .wrap, so the strip sat to the left on
+   wide screens. */
+.trust ul {
+  margin-right: auto;
+  margin-left: auto;
+}
