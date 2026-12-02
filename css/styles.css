@@ -401,8 +401,7 @@ a {
   background: var(--sky-50);
 }
 
-.hero-tag,
-.hero-steps {
+.hero-tag {
   display: none;
 }
 
@@ -1153,45 +1152,6 @@ button,
     text-transform: none;
   }
 
-  .hero-steps {
-    display: block;
-    margin-top: 2.5rem;
-    background: var(--white);
-    border-top: 1px solid var(--sky-200);
-  }
-
-  .hero-steps-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.25rem;
-    padding: 1.15rem 0;
-  }
-
-  .hero-steps-title {
-    margin: 0;
-    font-size: 1.375rem;
-    line-height: 1.1;
-  }
-
-  .hero-steps ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .hero-steps li {
-    padding: 0.4rem 0.75rem;
-    border-radius: 999px;
-    background: var(--sky-100);
-    color: var(--sky-600);
-    font-size: 1rem;
-    font-weight: 600;
-  }
-
   .cards-services {
     grid-template-columns: 1fr 1fr 1fr;
   }
@@ -1314,6 +1274,265 @@ button,
 @media (max-width: 719px) {
   .trust li:last-child {
     grid-column: 1 / -1;
+  }
+}
+
+/* Policy-to-permit path: replaces the old pill chips. Shown at every width. */
+.hero-steps {
+  display: block;
+  margin-top: 2.5rem;
+  padding: 2rem 0 2.25rem;
+  background: var(--white);
+  border-top: 1px solid var(--sky-200);
+  border-bottom: 1px solid var(--sky-200);
+}
+
+.path-head {
+  margin-bottom: 1.5rem;
+}
+
+.path-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.path {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.path-step:last-child {
+  padding-bottom: 0;
+}
+
+/* Vertical connector on phones */
+.path-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(1.75rem - 1px);
+  top: 3.75rem;
+  bottom: 0.25rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--sky-300);
+}
+
+.path-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--sky-100);
+  color: var(--sky-700);
+  border: 2px solid var(--sky-600);
+}
+
+.path-icon-goal {
+  background: var(--sky-600);
+  color: var(--white);
+}
+
+.path-body {
+  padding-top: 0.2rem;
+}
+
+.path-num {
+  margin: 0 0 0.2rem;
+  color: var(--sky-700);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.path-step h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.path-step .path-body p:last-child {
+  margin: 0;
+  color: var(--sky-900);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 960px) {
+  .hero-steps {
+    padding: 2.5rem 0 2.75rem;
+  }
+
+  .path-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .path-head .kicker {
+    margin: 0;
+  }
+
+  .path {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .path-step {
+    grid-template-columns: 1fr;
+    align-content: start;
+    row-gap: 1rem;
+    padding-bottom: 0;
+  }
+
+  /* Horizontal connector with a small arrow head on desktop */
+  .path-step:not(:last-child)::before {
+    left: 4.5rem;
+    right: -0.5rem;
+    top: calc(1.75rem - 1px);
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+
+  .path-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -0.5rem;
+    top: calc(1.75rem - 5px);
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid var(--sky-300);
+  }
+
+  .path-body {
+    padding-top: 0;
+  }
+}
+
+/* Project examples */
+.examples-title {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.375rem;
+}
+
+.examples-grid {
+  margin-bottom: 1.25rem;
+}
+
+.example-card {
+  padding-top: 1rem;
+}
+
+.example-media {
+  display: block;
+  margin: 0 0 1rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--sky-200);
+  border-radius: 12px;
+  background: var(--sky-50);
+}
+
+.example-media-doc {
+  aspect-ratio: 1000 / 592;
+}
+
+.example-media-plan {
+  background: #fff;
+}
+
+.example-media.example-media-plan img {
+  object-fit: contain;
+}
+
+.example-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.example-card h4 {
+  margin: 0 0 0.5rem;
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--sky-950);
+}
+
+.example-card .tag {
+  margin-bottom: 0.4rem;
+}
+
+.example-card .summary {
+  margin-bottom: 0.6rem;
+}
+
+.example-links {
+  color: var(--sky-700);
+  font-size: 0.95rem;
+}
+
+.example-links a {
+  color: var(--sky-700);
+  font-weight: 600;
+  text-underline-offset: 0.18em;
+}
+
+/* Committees and community service */
+.service-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-item {
+  padding: 1.15rem 1.25rem 1.2rem;
+  border-left: 4px solid var(--sky-600);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--sky-50);
+}
+
+.service-item h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.125rem;
+}
+
+.service-item p {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 720px) {
+  .examples-grid,
+  .service-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  .examples-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
