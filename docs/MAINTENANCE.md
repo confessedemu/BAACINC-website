@@ -38,6 +38,6 @@ The home page hero uses photo 2 (navy shirt). Photo 3 (black suit) is already in
 ## Round 3 notes (2 Dec)
 
 - About photo: `assets/michael-brown.jpg`, shown whole (3:4). It is the same file the old hero used. The cropped v4 About photos were removed.
-- Work is split into Current projects (`#work`) and Past projects (`#past-projects`). Move a card between the two sections when a project finishes.
+- Current projects stay on the home page (`#work`). Past work is its own page at `past-work/`, linked from the Work menu in the header. Move a card between them when a project finishes.
 - Community development and public art is `#public-art`. The three photos in `assets/community/` come from the Central Community Garden's public site and need Michael's OK to use.
 - Every h2 uses the same style (Plus Jakarta Sans 800, one size). Do not add per-section heading sizes.
