@@ -93,3 +93,6 @@
 .src a{padding:0 .1em}
 .sources{margin:1rem 0 0;padding-left:1.25rem;font-size:.875rem;color:#344b63;max-width:46rem}
 .sources li{margin:.35rem 0}
+.seq{display:grid;gap:clamp(1rem,2vw,1.5rem);grid-template-columns:1fr;align-items:start;margin:0 0 1.5rem}
+@media (min-width:700px){.seq{grid-template-columns:1.78fr 1fr 1fr}}
+.seq .gal img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
