@@ -75,11 +75,16 @@
 .endorse-main{font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.45;color:#0b243d;font-weight:600}
 .endorse-aside{color:#344b63}
 .endorse-link{font-size:.95rem}
-.loc-map{margin:1.25rem 0 0;display:grid;gap:1.25rem;align-items:center;max-width:46rem}
-.loc-map img{display:block;width:100%;max-width:18rem;height:auto}
-.loc-map dl{margin:0}
-.loc-map dt{font-weight:700;color:#0b243d;margin-top:.9rem}
-.loc-map dt:first-child{margin-top:0}
-.loc-map dd{margin:.15rem 0 0;color:#344b63}
-.loc-note{margin:1rem 0 0;font-size:.85rem;color:#5b6f84}
-@media (min-width:640px){.loc-map{grid-template-columns:18rem 1fr;gap:2.5rem}}
+
+/* even grids after removing the mural card */
+@media (min-width:1000px){
+#projects .pf-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+#projects .pf-card{grid-column:span 2}
+#projects .pf-card:nth-child(4){grid-column:2 / span 2}
+}
+@media (min-width:760px){
+#community-work .pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:640px) and (max-width:999px){
+#projects .pf-grid .pf-card:last-child{grid-column:1 / -1;max-width:calc(50% - clamp(1.25rem,2.4vw,2rem) / 2);justify-self:center;width:100%}
+}
