@@ -656,3 +656,11 @@ h3,
 .page-past-work h1 {
   font-size: clamp(1.75rem, 2.6vw, 2.375rem);
 }
+
+/* With "Past work" as its own top-level link, the header button no longer fits
+   beside the nav from 860px to 994px. The hero has the same call to action. */
+@media (min-width: 860px) and (max-width: 994px) {
+  .header-cta {
+    display: none;
+  }
+}
