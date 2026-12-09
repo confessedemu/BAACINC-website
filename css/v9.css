@@ -51,3 +51,16 @@
 .pf-map .pf-media img{object-fit:cover}
 .case-map picture{display:block}
 @media (max-width:599px){.facts>div{grid-template-columns:1fr;gap:.2rem}.hero .hero-media{max-width:15rem}}
+.pf-left .pf-media img{object-position:14% 50%}
+.case-photo{background:#fff}
+.case-photo img{width:100%;height:auto;max-height:34rem;object-fit:cover;object-position:14% 50%}
+.pair{display:grid;gap:clamp(1rem,2vw,1.5rem);grid-template-columns:1fr;margin-top:1.25rem}
+@media (min-width:600px){.pair{grid-template-columns:1fr 1fr}}
+.gal{margin:0;border:1px solid var(--line,#dbe5ef);border-radius:14px;overflow:hidden;background:#fff}
+.gal img{display:block;width:100%;height:auto}
+.gal figcaption{padding:.6rem .9rem;font-size:.8125rem;color:#5b7088;border-top:1px solid var(--line,#dbe5ef)}
+.gal-wide{margin-top:1.25rem}
+.gal-plan{max-width:46rem}
+.pair .gal img{aspect-ratio:1/1;object-fit:cover}
+.case-photo{max-width:46rem}
+.case-photo img{max-height:none;aspect-ratio:584/306}
