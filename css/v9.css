@@ -76,17 +76,20 @@
 .endorse-aside{color:#344b63}
 .endorse-link{font-size:.95rem}
 
-/* even grids after removing the mural card */
-@media (min-width:1000px){
-#projects .pf-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
-#projects .pf-card{grid-column:span 2}
-#projects .pf-card:nth-child(4){grid-column:2 / span 2}
-}
+/* even grids */
 @media (min-width:760px){
 #community-work .pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (min-width:640px) and (max-width:999px){
-#projects .pf-grid .pf-card:last-child{grid-column:1 / -1;max-width:calc(50% - clamp(1.25rem,2.4vw,2rem) / 2);justify-self:center;width:100%}
-}
 
 .case-credit{margin:1.5rem 0 0;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5b7088}
+
+.pf-grid-4{grid-template-columns:1fr}
+@media (min-width:640px){.pf-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.pf-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.duo{display:grid;gap:clamp(1rem,2vw,1.5rem);grid-template-columns:1fr;align-items:start;margin-top:1.25rem}
+@media (min-width:700px){.duo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.gal-cover{max-width:20rem}
+.src{font-size:.7em;line-height:0}
+.src a{padding:0 .1em}
+.sources{margin:1rem 0 0;padding-left:1.25rem;font-size:.875rem;color:#344b63;max-width:46rem}
+.sources li{margin:.35rem 0}
