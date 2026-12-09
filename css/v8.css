@@ -496,3 +496,33 @@ p {
 .site-header .header-cta {
   box-shadow: none;
 }
+
+/* Advocacy entries */
+.service-item p a {
+  white-space: nowrap;
+}
+
+/* Advocacy: three cards in a row on desktop, no horizontal overflow on phones */
+#advocacy .service-list,
+#community .service-list {
+  grid-template-columns: 1fr;
+}
+#advocacy .service-list > li,
+#community .service-list > li {
+  min-width: 0;
+}
+#advocacy .service-item p a,
+#community .service-item p a {
+  white-space: normal;
+}
+@media (min-width: 960px) {
+  #advocacy .service-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+#advocacy .advocacy-src {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+}
+
