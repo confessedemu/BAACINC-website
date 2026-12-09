@@ -26,6 +26,18 @@
     initNotes(closeNav);
     initCallbar();
     initCarousels();
+    initCallLinks();
+  }
+
+  /* On phones and tablets, the Book a call button dials. On a desktop it opens
+     a pre-filled email, since a phone link does nothing useful there. */
+  function initCallLinks() {
+    var touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    if (!touch) return;
+    var links = document.querySelectorAll("a[data-call]");
+    Array.prototype.forEach.call(links, function (link) {
+      link.setAttribute("href", link.getAttribute("data-call"));
+    });
   }
 
   function initCarousels() {
@@ -36,6 +48,8 @@
       var dots = root.querySelectorAll(".carousel-dot");
       var prev = root.querySelector(".carousel-prev");
       var next = root.querySelector(".carousel-next");
+      var pauseBtn = root.querySelector(".carousel-pause");
+      var paused = false;
       if (!slides.length) return;
       var index = 0;
       var timer = null;
@@ -60,13 +74,23 @@
 
       function start() {
         stop();
-        if (reduce || slides.length < 2) return;
+        if (reduce || paused || slides.length < 2) return;
         timer = window.setInterval(function () {
           show(index + 1);
         }, interval);
       }
 
       show(0);
+      if (pauseBtn) {
+        if (reduce) pauseBtn.hidden = true;
+        pauseBtn.addEventListener("click", function () {
+          paused = !paused;
+          pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+          pauseBtn.textContent = paused ? "Play" : "Pause";
+          if (paused) stop();
+          else start();
+        });
+      }
       if (prev) {
         prev.addEventListener("click", function () {
           show(index - 1);

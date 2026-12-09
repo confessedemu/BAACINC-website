@@ -1,0 +1,263 @@
+/* v7 additions: proof line, audiences, case study, press quote, other work,
+   mobile header CTA and call bar, calmer hero tag, carousel pause. */
+
+.hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sky-800);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.hero-proof li {
+  position: relative;
+  padding-left: 0.9rem;
+}
+.hero-proof li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--marigold);
+}
+
+.call-alt {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  color: var(--sky-800);
+}
+
+/* Calmer hero tag: white with a blue arrow, so the blue call button leads. */
+a.hero-tag {
+  background: var(--white);
+  color: var(--sky-900);
+  border: 1px solid var(--sky-200);
+  box-shadow: 0 4px 12px rgba(13, 47, 79, 0.12);
+}
+a.hero-tag .arrow-disc {
+  background: var(--sky-600);
+  color: var(--white);
+}
+a.hero-tag:hover {
+  background: var(--sky-50);
+  color: var(--sky-900);
+}
+
+.subhead {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.15rem;
+}
+
+.case-card {
+  margin-bottom: 1rem;
+}
+.case-card h3 a,
+.case-card-small h3 a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.card-link-row {
+  margin: 0.75rem 0;
+}
+
+.audience-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 800px) {
+  .audience-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.audience-list li {
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--sky-600);
+  background: var(--white);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.audience-list strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--sky-900);
+}
+
+.service-example {
+  font-size: 0.95rem;
+  color: var(--sky-800);
+}
+
+.press-quote {
+  margin: 0;
+  max-width: 48rem;
+}
+.press-quote blockquote {
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--sky-600);
+}
+.press-quote blockquote p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  line-height: 1.4;
+  color: var(--sky-950);
+}
+.press-quote figcaption {
+  margin-top: 0.85rem;
+  padding-left: 1.25rem;
+  font-size: 0.95rem;
+  color: var(--sky-800);
+}
+
+.other-work {
+  margin-top: 2rem;
+  border-top: 1px solid var(--sky-200);
+  padding-top: 1rem;
+}
+.other-work summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--sky-700);
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+}
+.other-work .examples-grid {
+  margin-top: 1rem;
+}
+
+.community-wide {
+  grid-column: 1 / -1;
+}
+
+.case-study .narrow {
+  max-width: 46rem;
+}
+.case-facts {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--sky-200);
+  border-radius: var(--radius);
+  background: var(--sky-50);
+}
+.case-facts div {
+  display: grid;
+  gap: 0.15rem;
+}
+@media (min-width: 640px) {
+  .case-facts div {
+    grid-template-columns: 8rem 1fr;
+    gap: 1rem;
+  }
+}
+.case-facts dt {
+  font-weight: 700;
+  color: var(--sky-900);
+}
+.case-facts dd {
+  margin: 0;
+}
+.case-study h2 {
+  margin-top: 2rem;
+  font-size: 1.35rem;
+}
+.source-list {
+  padding-left: 1.2rem;
+}
+
+.page-about .cred-groups h2 {
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.carousel-pause {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--sky-300);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--sky-800);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.carousel-pause:hover {
+  background: var(--sky-50);
+}
+
+/* Header CTA: short label on phones, long label from 960px. */
+.header-cta .cta-short {
+  display: none;
+}
+@media (max-width: 959px) {
+  .header-cta {
+    display: inline-flex;
+    margin-left: auto;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .header-cta .cta-long {
+    display: none;
+  }
+  .header-cta .cta-short {
+    display: inline;
+  }
+  .nav-toggle {
+    margin-left: 0.5rem;
+  }
+}
+
+/* Mobile call bar: Call and Send a brief, pinned to the bottom on phones. */
+.callbar-v7 {
+  display: none;
+}
+@media (max-width: 799px) {
+  body.show-callbar {
+    padding-bottom: calc(3.4rem + env(safe-area-inset-bottom));
+  }
+  body.show-callbar .callbar-v7 {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: var(--sky-900);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .callbar-v7 a {
+    flex: 1 1 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.4rem;
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .callbar-v7 a + a {
+    border-left: 1px solid var(--sky-700);
+  }
+}
+
+@media print {
+  .callbar-v7,
+  .carousel-pause {
+    display: none !important;
+  }
+}
