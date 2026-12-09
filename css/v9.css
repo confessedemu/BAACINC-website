@@ -64,3 +64,22 @@
 .pair .gal img{aspect-ratio:1/1;object-fit:cover}
 .case-photo{max-width:46rem}
 .case-photo img{max-height:none;aspect-ratio:584/306}
+
+/* round 5: clean portraits, endorsements, location map */
+.hero-media::before{display:none}
+.hero-media img{box-shadow:none;filter:none;border:1px solid var(--line,#dbe5ef)}
+.about-figure::before{display:none}
+.about-figure .portrait{box-shadow:none;filter:none;border:1px solid var(--line,#dbe5ef)}
+.endorse{max-width:44rem;margin-top:clamp(1.25rem,3vw,2rem)}
+.endorse p{margin:0 0 .9rem}
+.endorse-main{font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.45;color:#0b243d;font-weight:600}
+.endorse-aside{color:#344b63}
+.endorse-link{font-size:.95rem}
+.loc-map{margin:1.25rem 0 0;display:grid;gap:1.25rem;align-items:center;max-width:46rem}
+.loc-map img{display:block;width:100%;max-width:18rem;height:auto}
+.loc-map dl{margin:0}
+.loc-map dt{font-weight:700;color:#0b243d;margin-top:.9rem}
+.loc-map dt:first-child{margin-top:0}
+.loc-map dd{margin:.15rem 0 0;color:#344b63}
+.loc-note{margin:1rem 0 0;font-size:.85rem;color:#5b6f84}
+@media (min-width:640px){.loc-map{grid-template-columns:18rem 1fr;gap:2.5rem}}
