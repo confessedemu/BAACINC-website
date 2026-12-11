@@ -76,6 +76,11 @@
 /* Home and Past work cards: every card links to its profile */
 .svc-list dd a { font-weight: 600; }
 
+/* Home selected projects only: four cards in one row at desktop, stacked on a phone */
+@media (min-width: 1100px) {
+  #projects .pf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 /* About spacing: closer bands around the community cards and the affiliations list */
 .page-about #community-work { padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: clamp(1.25rem, 3vw, 2rem); }
 .page-about #community { padding-top: clamp(1.75rem, 3.5vw, 2.5rem); }
