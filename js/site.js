@@ -27,7 +27,6 @@
     initCallbar();
     initCarousels();
     initCallLinks();
-    initReveal();
     initCurrentNav();
   }
 

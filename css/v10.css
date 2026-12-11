@@ -1,0 +1,92 @@
+/* v10: one project-profile template, About portrait, mobile call bar spacing.
+   Prairie Sky only: navy, blues, marigold as a small accent. */
+
+/* Project profile */
+.profile { background: var(--white); padding: clamp(2rem, 5vw, 4rem) 0 0; }
+.profile-head { max-width: 50rem; }
+.profile-head .back-link { margin: 0 0 1.25rem; font-size: 0.9375rem; }
+.profile-head .kicker { margin: 0 0 0.6rem; }
+.profile-head h1 { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.12; letter-spacing: -0.01em; overflow-wrap: break-word; color: var(--sky-950); }
+.profile-head h1::after { content: ""; display: block; width: 3rem; height: 4px; margin-top: 1.1rem; border-radius: 2px; background: var(--marigold); }
+.profile-outcome { margin: 1.1rem 0 0; max-width: 44rem; font-size: clamp(1.125rem, 1.8vw, 1.3rem); line-height: 1.5; color: var(--sky-800); }
+
+.profile-hero { margin: clamp(1.75rem, 4vw, 2.75rem) 0 0; }
+.profile-hero figure { margin: 0; border: 1px solid var(--line, #dbe5ef); border-radius: 16px; overflow: hidden; background: var(--white); }
+.profile-hero img { display: block; width: 100%; height: auto; }
+.profile-hero.is-tall figure { padding: clamp(0.75rem, 2vw, 1.5rem); }
+.profile-hero.is-tall img { width: auto; max-width: 100%; max-height: 40rem; margin: 0 auto; }
+.profile-hero figcaption, .profile-gallery figcaption { padding: 0.65rem 1rem; font-size: 0.875rem; line-height: 1.45; color: #4f6680; border-top: 1px solid var(--line, #dbe5ef); background: var(--white); }
+.profile-hero-pair { display: grid; grid-template-columns: 1fr; gap: clamp(0.75rem, 2vw, 1.25rem); }
+@media (min-width: 640px) { .profile-hero-pair { grid-template-columns: 1fr 1fr; } }
+.profile-hero-pair img { aspect-ratio: 4 / 5; object-fit: cover; }
+
+.profile-facts { display: grid; grid-template-columns: 1fr; gap: 0; margin: clamp(1.75rem, 4vw, 2.5rem) 0 0; padding: 0; border-top: 2px solid var(--sky-950); }
+.profile-facts > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line, #dbe5ef); }
+.profile-facts dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #4f6680; padding-top: 0.2rem; }
+.profile-facts dd { margin: 0; color: var(--sky-950); font-size: 1rem; line-height: 1.45; }
+@media (min-width: 900px) {
+  .profile-facts { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 1.5rem; }
+  .profile-facts > div { display: block; padding: 1rem 0 1.1rem; }
+  .profile-facts dt { margin-bottom: 0.35rem; padding: 0; }
+}
+
+.profile-sec { display: grid; grid-template-columns: 1fr; gap: 0.75rem; padding: clamp(2rem, 4.5vw, 3rem) 0 0; }
+.profile-sec > h2 { margin: 0; font-family: var(--serif); font-size: 1.3rem; line-height: 1.3; color: var(--sky-950); }
+.profile-sec > div { max-width: 46rem; min-width: 0; }
+.profile-sec p { margin: 0 0 0.9rem; }
+.profile-sec ul { margin: 0 0 0.9rem; padding-left: 1.2rem; }
+.profile-sec li { margin: 0 0 0.45rem; }
+.profile-sec li::marker { color: var(--sky-600); }
+@media (min-width: 900px) {
+  .profile-sec { grid-template-columns: 14rem minmax(0, 1fr); gap: 2.5rem; }
+  .profile-sec > h2 { padding-top: 0.15rem; }
+  .profile-sec.is-wide > div { max-width: none; }
+}
+.profile .stats { margin-top: 0.25rem; }
+@media (min-width: 1000px) { .profile .stats-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.profile .stat-l a { color: inherit; }
+.profile .stats-note { margin: 0.5rem 0 0; font-size: 0.875rem; color: #4f6680; }
+.stat-sub { margin: 1.5rem 0 0.25rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #4f6680; }
+.profile sup a { text-decoration: none; font-weight: 600; color: var(--sky-700); padding: 0 0.1em; }
+
+.profile-gallery { display: grid; grid-template-columns: 1fr; gap: clamp(1rem, 2vw, 1.5rem); }
+@media (min-width: 640px) { .profile-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.profile-gallery figure { margin: 0; border: 1px solid var(--line, #dbe5ef); border-radius: 14px; overflow: hidden; background: var(--white); display: flex; flex-direction: column; }
+.profile-gallery img { display: block; width: 100%; height: auto; }
+.profile-gallery .is-plan img { padding: 0.75rem; }
+.profile-gallery figcaption { margin-top: auto; }
+.profile-gallery img { max-height: 36rem; object-fit: contain; }
+@media (min-width: 360px) and (max-width: 599px) {
+  .profile .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .profile .stat { padding: 0.85rem 0.8rem; }
+  .profile .stat-n { font-size: 1.3rem; overflow-wrap: anywhere; }
+}
+
+.profile-sources ol { margin: 0; padding-left: 1.2rem; font-size: 0.9375rem; line-height: 1.5; }
+.profile-sources li { margin: 0 0 0.55rem; }
+.profile-sources .credit { margin: 0.9rem 0 0; font-size: 0.9375rem; color: #4f6680; }
+
+.profile-cta { margin: clamp(2.5rem, 6vw, 4rem) 0 0; padding: clamp(2rem, 5vw, 3rem) 0; background: var(--sky-50); border-top: 1px solid var(--line, #dbe5ef); }
+.profile-cta .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.profile-cta h2 { margin: 0 0 0.3rem; font-family: var(--serif); font-size: 1.35rem; color: var(--sky-950); }
+.profile-cta p { margin: 0; color: #344b63; }
+.profile-cta .cta-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.profile-next { font-weight: 600; }
+
+/* Home and Past work cards: every card links to its profile */
+.svc-list dd a { font-weight: 600; }
+
+/* About spacing: closer bands around the community cards and the affiliations list */
+.page-about #community-work { padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: clamp(1.25rem, 3vw, 2rem); }
+.page-about #community { padding-top: clamp(1.75rem, 3.5vw, 2.5rem); }
+.page-about #community-work .section-head,
+.page-about #community .section-head { margin-bottom: 1.25rem; }
+.page-about .pf-card .pf-media img { opacity: 1; }
+
+/* Content never waits on script to appear */
+html.motion .reveal { opacity: 1; transform: none; }
+
+/* Mobile call bar: reserve its height (plus the safe area) so it never covers copy or footer links */
+@media (max-width: 799px) {
+  body:has(.callbar-v7) { padding-bottom: calc(3.4rem + env(safe-area-inset-bottom)); }
+}
