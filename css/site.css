@@ -26,3 +26,4 @@
 .field-optional label{color:var(--sky-950);font-weight:600}
 .field-optional .optional{font-weight:500}
 #services .card-link,.more-work>summary{display:inline-flex;align-items:center;min-height:44px;margin-top:-9px;margin-bottom:-9px;padding-top:9px;padding-bottom:9px}
+.hero-proof a{display:inline-flex;align-items:center;min-height:44px}
