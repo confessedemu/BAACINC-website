@@ -26,6 +26,19 @@
     initNotes(closeNav);
     initCallbar();
     initCarousels();
+    initCallLinks();
+    initCurrentNav();
+  }
+
+  /* On phones and tablets, the Book a call button dials. On a desktop it opens
+     a pre-filled email, since a phone link does nothing useful there. */
+  function initCallLinks() {
+    var touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    if (!touch) return;
+    var links = document.querySelectorAll("a[data-call]");
+    Array.prototype.forEach.call(links, function (link) {
+      link.setAttribute("href", link.getAttribute("data-call"));
+    });
   }
 
   function initCarousels() {
@@ -36,6 +49,8 @@
       var dots = root.querySelectorAll(".carousel-dot");
       var prev = root.querySelector(".carousel-prev");
       var next = root.querySelector(".carousel-next");
+      var pauseBtn = root.querySelector(".carousel-pause");
+      var paused = false;
       if (!slides.length) return;
       var index = 0;
       var timer = null;
@@ -60,13 +75,23 @@
 
       function start() {
         stop();
-        if (reduce || slides.length < 2) return;
+        if (reduce || paused || slides.length < 2) return;
         timer = window.setInterval(function () {
           show(index + 1);
         }, interval);
       }
 
       show(0);
+      if (pauseBtn) {
+        if (reduce) pauseBtn.hidden = true;
+        pauseBtn.addEventListener("click", function () {
+          paused = !paused;
+          pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+          pauseBtn.textContent = paused ? "Play" : "Pause";
+          if (paused) stop();
+          else start();
+        });
+      }
       if (prev) {
         prev.addEventListener("click", function () {
           show(index - 1);
@@ -459,6 +484,41 @@
     });
 
     return openBrief;
+  }
+
+  /* Gentle fade-up as sections scroll into view. Skipped when the reader prefers
+     reduced motion or the browser has no IntersectionObserver. */
+  function initReveal() {
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var items = document.querySelectorAll(".section-head, .card, .example-card, .community-card, .path-step, .press-quote, .case-facts");
+    if (!items.length) return;
+    document.documentElement.classList.add("motion");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    Array.prototype.forEach.call(items, function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) return;
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+  }
+
+  /* Mark the nav link for the page you are on. */
+  function initCurrentNav() {
+    var path = window.location.pathname;
+    var links = document.querySelectorAll(".primary-nav a");
+    Array.prototype.forEach.call(links, function (a) {
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("#") !== -1) return;
+      if (href !== "/" && path.indexOf(href) === 0) a.setAttribute("aria-current", "page");
+    });
   }
 
   if (document.readyState === "loading") {
