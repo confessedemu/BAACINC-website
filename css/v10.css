@@ -160,11 +160,6 @@ html.motion .reveal { opacity: 1; transform: none; }
 .pf-media img { object-fit: cover; }
 .pf-plan .pf-media img { object-fit: contain; }
 .pf-house .pf-media img { object-fit: cover; object-position: 18% 70%; }
-.pf-photo .pf-media { max-width: 300px; margin-inline: auto; }
-.pf-house .pf-media { max-width: 204px; margin-inline: auto; }
-@media (max-width: 599px) {
-  .profile-gallery figure:not(.is-plan) { max-width: 300px; }
-}
 #community-work .pf-card:last-child .pf-media { max-width: 519px; margin-inline: auto; }
 .profile-hero-pair img { object-position: center 22%; }
 .profile-gallery figure:not(.is-plan) img {
@@ -181,11 +176,41 @@ html.motion .reveal { opacity: 1; transform: none; }
 .profile-hero.is-capped-450 { max-width: 450px; margin-inline: auto; }
 .profile-gallery .cap-500 { max-width: 500px; }
 
+/* Tap targets: hit area only, the type size stays the same. */
+.nav-toggle {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.brand {
+  min-height: 44px;
+}
+.footer-links a,
+.profile-next {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  margin-top: -10px;
+  margin-bottom: -10px;
+}
+.profile sup a,
+.src a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0 0.15em;
+}
+
 /* Contact selects match the text fields, with one self-hosted chevron. */
 select {
   appearance: none;
   -webkit-appearance: none;
-  padding-right: 2.5rem;
+  padding-right: 2.25rem;
   background-color: var(--white);
   background-image: url("/assets/icons/select-chevron.svg");
   background-repeat: no-repeat;
