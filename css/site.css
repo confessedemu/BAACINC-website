@@ -18,3 +18,7 @@
 .page-about .study-abroad h2{font-size:1.05rem;font-weight:700;margin:1.25rem 0 .5rem}
 @media (min-width:1000px){.profile .stats{grid-template-columns:repeat(4,minmax(0,1fr))}.profile .stats.stats-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .profile .stat-n{font-size:clamp(1.35rem,1.9vw,1.75rem);white-space:nowrap}
+.profile-hero.is-capped-800,.profile-hero.is-capped-600,.profile-hero.is-capped-540,.profile-hero.is-capped-450{max-width:none;margin-inline:0}
+.profile-hero figure{background:#f4f7fa}
+.profile-hero.is-tall img{width:auto;max-width:100%;height:auto;object-fit:contain}
+.profile-hero:not(.is-tall) img{width:100%;object-fit:cover}
