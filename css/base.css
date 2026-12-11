@@ -28,5 +28,5 @@
 #services .card-link,.more-work>summary{display:inline-flex;align-items:center;min-height:44px;margin-top:-9px;margin-bottom:-9px;padding-top:9px;padding-bottom:9px}
 .hero-proof a{display:inline-flex;align-items:flex-start;min-height:44px}
 .site-lines{font-family:"Plus Jakarta Sans",system-ui,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-0.01em;text-transform:uppercase;color:#1769b8}
-.services-more{font-weight:400}
+.services-more{font-weight:400}.services-more a{font-weight:600}
 .profile-gallery figure.is-cover img{object-fit:contain;object-position:top center;aspect-ratio:auto;height:auto;background:#fff}
