@@ -405,6 +405,26 @@
       status.textContent = "A draft saved in this browser was restored. BAACINC cannot see it.";
     }
 
+    var serviceParam = "";
+    try {
+      serviceParam = new URLSearchParams(window.location.search).get("service") || "";
+    } catch (err) {
+      serviceParam = "";
+    }
+    if (serviceParam) {
+      var preset = field("brief-service");
+      if (preset) {
+        var hasOption = false;
+        Array.prototype.forEach.call(preset.options, function (option) {
+          if (option.value === serviceParam) hasOption = true;
+        });
+        if (hasOption) {
+          preset.value = serviceParam;
+          saveDraft();
+        }
+      }
+    }
+
     form.addEventListener("input", function () {
       saveDraft();
       if (!attempted) return;
