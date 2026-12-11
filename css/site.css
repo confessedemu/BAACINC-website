@@ -6,3 +6,4 @@
 .profile-sec .hi-s{margin:.35rem 0 0;font-family:var(--sans);font-size:.75rem;line-height:1.4;color:#4f6680}
 @media (min-width:390px){.profile-sec .hi-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.profile-sec .hi-band{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.profile-hero-pair.profile-hero-stack{grid-template-columns:1fr}.profile-hero-stack img{aspect-ratio:auto;height:auto;width:100%;object-fit:cover}.profile-hero figcaption small{display:block;margin-top:.15rem;font-size:.75rem;line-height:1.4;color:#4f6680}
