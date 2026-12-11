@@ -139,8 +139,13 @@ p {
     transform-origin: left;
   }
   .primary-nav a:hover::after,
+  .primary-nav a:focus-visible::after,
   .primary-nav a[aria-current="page"]::after {
     transform: scaleX(1);
+  }
+  .primary-nav a:hover,
+  .primary-nav a:focus-visible {
+    text-decoration: none;
   }
 }
 .header-cta {

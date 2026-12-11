@@ -127,6 +127,80 @@
 }
 html.motion .reveal { opacity: 1; transform: none; }
 
+/* One underline per link. The keyboard ring is the focus-visible outline only. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+.primary-nav a:focus:not(:focus-visible),
+.footer-links a:focus:not(:focus-visible),
+.services-more a:focus:not(:focus-visible),
+.card-link:focus:not(:focus-visible),
+.pf-body h3 a:focus:not(:focus-visible),
+.endorse a:focus:not(:focus-visible) {
+  outline: none;
+}
+.footer-links a,
+.services-more a,
+.card-link,
+.pf-body h3 a,
+.endorse a {
+  border-bottom: 0;
+  box-shadow: none;
+  text-decoration-thickness: 1px;
+}
+@media (min-width: 960px) {
+  .primary-nav a:hover,
+  .primary-nav a:focus,
+  .primary-nav a:focus-visible {
+    text-decoration: none;
+  }
+}
+
+/* Cards share one crop. House photos keep the building, not the sky. */
+.pf-media img { object-fit: cover; }
+.pf-plan .pf-media img { object-fit: contain; }
+.pf-house .pf-media img { object-fit: cover; object-position: 18% 70%; }
+.pf-photo .pf-media { max-width: 300px; margin-inline: auto; }
+.pf-house .pf-media { max-width: 204px; margin-inline: auto; }
+@media (max-width: 599px) {
+  .profile-gallery figure:not(.is-plan) { max-width: 300px; }
+}
+#community-work .pf-card:last-child .pf-media { max-width: 519px; margin-inline: auto; }
+.profile-hero-pair img { object-position: center 22%; }
+.profile-gallery figure:not(.is-plan) img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  max-height: none;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.profile-hero.is-capped-800 { max-width: 800px; margin-inline: auto; }
+.profile-hero.is-capped-600 { max-width: 600px; margin-inline: auto; }
+.profile-hero.is-capped-540 { max-width: 540px; margin-inline: auto; }
+.profile-hero.is-capped-450 { max-width: 450px; margin-inline: auto; }
+.profile-gallery .cap-500 { max-width: 500px; }
+
+/* Contact selects match the text fields, with one self-hosted chevron. */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  background-color: var(--white);
+  background-image: url("/assets/icons/select-chevron.svg");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 0.75rem auto;
+}
+.field-optional select {
+  border-color: var(--sky-200);
+  background-color: var(--sky-50);
+  background-image: url("/assets/icons/select-chevron.svg");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 0.75rem auto;
+}
+
 /* Mobile call bar: reserve its height (plus the safe area) so it never covers copy or footer links */
 @media (max-width: 799px) {
   body:has(.callbar-v7) { padding-bottom: calc(3.4rem + env(safe-area-inset-bottom)); }
