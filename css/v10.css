@@ -83,7 +83,37 @@
 .page-about #community .section-head { margin-bottom: 1.25rem; }
 .page-about .pf-card .pf-media img { opacity: 1; }
 
-/* Content never waits on script to appear */
+.about-portraits { display: grid; gap: 0.75rem; }
+.about-portraits figure { margin: 0; }
+.about-portraits img {
+  display: block;
+  width: 100%;
+  height: 16rem;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 1px solid #dbe5ef;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.study-abroad { margin-top: 1.75rem; }
+.study-abroad h2 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+.study-abroad p { margin: 0; }
+
+/* Footer and call bar: light surfaces, navy text. The bar uses Prairie Sky blue. */
+.site-footer {
+  background: #f4f7fa;
+  color: #0b243d;
+  border-top: 1px solid #dbe5ef;
+}
+.site-footer .site-lines,
+.site-footer .brand { color: #0b243d; }
+.footer-links a { color: #114373; }
+.footer-links a:hover { color: #1769b8; }
+.legal { color: #344b63; border-top-color: #dbe5ef; }
+@media (max-width: 799px) {
+  .callbar-v7 { background: #1769b8; color: #fff; }
+  .callbar-v7 a { color: #fff; }
+}
 html.motion .reveal { opacity: 1; transform: none; }
 
 /* Mobile call bar: reserve its height (plus the safe area) so it never covers copy or footer links */

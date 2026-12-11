@@ -64,9 +64,20 @@
   <main id="content">
     <section class="section section-white" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
-        <figure class="about-figure">
-          <picture><source type="image/webp" srcset="/assets/photos/michael-brown-3-360.webp 360w, /assets/photos/michael-brown-3-720.webp 720w, /assets/photos/michael-brown-3-1080.webp 1080w" sizes="(min-width: 960px) 360px, (min-width: 600px) 40vw, calc(100vw - 40px)"><img class="portrait" src="/assets/photos/michael-brown-3-720.jpg" srcset="/assets/photos/michael-brown-3-360.jpg 360w, /assets/photos/michael-brown-3-720.jpg 720w, /assets/photos/michael-brown-3-1080.jpg 1080w" sizes="(min-width: 960px) 360px, (min-width: 600px) 40vw, calc(100vw - 40px)" width="720" height="960" alt="Michael Brown, founder and principal of BAACINC, in a dark suit and tie." fetchpriority="high"></picture>
-        </figure>
+        <div class="about-portraits">
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="/assets/photos/michael-brown-2-360.webp 360w, /assets/photos/michael-brown-2-720.webp 720w, /assets/photos/michael-brown-2-1080.webp 1080w" sizes="(min-width: 960px) 360px, calc(100vw - 40px)">
+              <img src="/assets/photos/michael-brown-2-720.jpg" srcset="/assets/photos/michael-brown-2-360.jpg 360w, /assets/photos/michael-brown-2-720.jpg 720w, /assets/photos/michael-brown-2-1080.jpg 1080w" sizes="(min-width: 960px) 360px, calc(100vw - 40px)" width="720" height="960" alt="Michael Brown, founder and principal of BAACINC, in a navy blue shirt." fetchpriority="high">
+            </picture>
+          </figure>
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="/assets/photos/michael-brown-notre-dame-360.webp 360w, /assets/photos/michael-brown-notre-dame-720.webp 720w, /assets/photos/michael-brown-notre-dame-1080.webp 1080w" sizes="(min-width: 960px) 360px, calc(100vw - 40px)">
+              <img src="/assets/photos/michael-brown-notre-dame-720.jpg" srcset="/assets/photos/michael-brown-notre-dame-360.jpg 360w, /assets/photos/michael-brown-notre-dame-720.jpg 720w, /assets/photos/michael-brown-notre-dame-1080.jpg 1080w" sizes="(min-width: 960px) 360px, calc(100vw - 40px)" width="720" height="960" alt="Michael Brown smiling in a dark coat in front of Notre Dame Cathedral." loading="lazy">
+            </picture>
+          </figure>
+        </div>
         <div>
           <p class="kicker">About</p>
           <h1 id="about-title">Michael Brown, RPP</h1>
@@ -99,6 +110,10 @@
               </ul>
             </div>
           </div>
+          <section class="study-abroad" aria-labelledby="study-abroad-title">
+            <h2 id="study-abroad-title">Study and practice abroad.</h2>
+            <p>His planning study and practice span Canada, Italy and the Netherlands.</p>
+          </section>
         </div>
       </div>
     </section>
