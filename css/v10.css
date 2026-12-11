@@ -99,9 +99,7 @@
 .about-portraits img {
   display: block;
   width: 100%;
-  height: 16rem;
-  object-fit: cover;
-  object-position: center 18%;
+  height: auto;
   border: 1px solid #dbe5ef;
   border-radius: 12px;
   box-shadow: none;
@@ -116,8 +114,14 @@
   color: #0b243d;
   border-top: 1px solid #dbe5ef;
 }
+.site-header .brand,
+.site-header .site-lines,
 .site-footer .site-lines,
-.site-footer .brand { color: #0b243d; }
+.site-footer .brand { color: #1769b8; }
+.site-header .brand:hover,
+.site-header .brand:hover .site-lines,
+.site-footer .brand:hover,
+.site-footer .brand:hover .site-lines { color: #114373; }
 .footer-links a { color: #114373; }
 .footer-links a:hover { color: #1769b8; }
 .legal { color: #344b63; border-top-color: #dbe5ef; }
@@ -126,6 +130,111 @@
   .callbar-v7 a { color: #fff; }
 }
 html.motion .reveal { opacity: 1; transform: none; }
+
+/* One underline per link. The keyboard ring is the focus-visible outline only. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+.primary-nav a:focus:not(:focus-visible),
+.footer-links a:focus:not(:focus-visible),
+.services-more a:focus:not(:focus-visible),
+.card-link:focus:not(:focus-visible),
+.pf-body h3 a:focus:not(:focus-visible),
+.endorse a:focus:not(:focus-visible) {
+  outline: none;
+}
+.footer-links a,
+.services-more a,
+.card-link,
+.pf-body h3 a,
+.endorse a {
+  border-bottom: 0;
+  box-shadow: none;
+  text-decoration-thickness: 1px;
+}
+@media (min-width: 960px) {
+  .primary-nav a:hover,
+  .primary-nav a:focus,
+  .primary-nav a:focus-visible {
+    text-decoration: none;
+  }
+}
+
+/* Cards share one crop. House photos keep the building, not the sky. */
+.pf-media img { object-fit: cover; }
+.pf-plan .pf-media img { object-fit: contain; }
+.pf-house .pf-media img { object-fit: cover; object-position: 18% 70%; }
+#community-work .pf-card:last-child .pf-media { max-width: 519px; margin-inline: auto; }
+.profile-hero-pair img { object-position: center 22%; }
+.profile-gallery figure:not(.is-plan) img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  max-height: none;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.profile-hero.is-capped-800 { max-width: 800px; margin-inline: auto; }
+.profile-hero.is-capped-600 { max-width: 600px; margin-inline: auto; }
+.profile-hero.is-capped-540 { max-width: 540px; margin-inline: auto; }
+.profile-hero.is-capped-450 { max-width: 450px; margin-inline: auto; }
+.profile-gallery .cap-500 { max-width: 500px; }
+
+/* Tap targets: hit area only, the type size stays the same. */
+.nav-toggle {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.brand {
+  min-height: 44px;
+}
+.footer-links a,
+.profile-next {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  margin-top: -10px;
+  margin-bottom: -10px;
+}
+.profile sup a,
+.src a {
+  position: relative;
+  display: inline;
+}
+.profile sup a::after,
+.src a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+}
+
+/* Contact selects match the text fields, with one self-hosted chevron. */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.25rem;
+  background-color: var(--white);
+  background-image: url("/assets/icons/select-chevron.svg");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 0.75rem auto;
+}
+.field-optional select {
+  border-color: var(--sky-200);
+  background-color: var(--sky-50);
+  background-image: url("/assets/icons/select-chevron.svg");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 0.75rem auto;
+}
 
 /* Mobile call bar: reserve its height (plus the safe area) so it never covers copy or footer links */
 @media (max-width: 799px) {

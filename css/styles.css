@@ -168,6 +168,10 @@ a {
   outline: none;
 }
 
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 :focus-visible {
   outline: 3px solid var(--sky-600);
   outline-offset: 3px;
@@ -442,7 +446,6 @@ a {
 
 .button:focus-visible {
   outline-color: var(--sky-600);
-  box-shadow: 0 0 0 4px var(--sky-50);
 }
 
 .text-link {
