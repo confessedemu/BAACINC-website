@@ -175,6 +175,8 @@ p {
   padding: clamp(3rem, 6vw, 6rem) 0 clamp(3rem, 5vw, 5rem);
   background-color: var(--white);
   background-image: linear-gradient(180deg, var(--white) 0%, var(--sky-50) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 .hero-main {
   align-items: center;
@@ -420,7 +422,6 @@ p {
   }
   .hero {
     padding-top: 2.25rem;
-    background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px, 100% 100%;
   }
   .hero .actions .button {
     width: 100%;
