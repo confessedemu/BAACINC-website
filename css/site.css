@@ -10,3 +10,4 @@
 .kicker{font-size:.875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky-700)}
 .section-head p.kicker,.hero .kicker,.path-head .kicker{font-size:.875rem;font-weight:700;letter-spacing:.08em;color:var(--sky-700)}
 .profile-head .kicker{font-size:.8rem;font-weight:700;letter-spacing:.12em}
+@media (min-width:960px){.path-head{display:block}.path-head .kicker{margin:0 0 .65rem}}
