@@ -28,3 +28,6 @@
 #services .card-link,.more-work>summary{display:inline-flex;align-items:center;min-height:44px;margin-top:-9px;margin-bottom:-9px;padding-top:9px;padding-bottom:9px}
 .hero-proof a{display:inline-flex;align-items:center;min-height:44px}
 .site-lines{font-family:"Plus Jakarta Sans",system-ui,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-0.01em;text-transform:uppercase;color:#1769b8}
+h1,h2{color:#114373}
+p,li,dd{color:#1f3347}
+.profile-facts{border-top-color:#0b243d}
