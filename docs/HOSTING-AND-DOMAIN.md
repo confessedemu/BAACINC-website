@@ -1,8 +1,6 @@
 # Putting the BAACINC site on the web
 
-This repository is the new site. It is not live. The pull request does not turn on GitHub Pages, does not change DNS, and does not change repository settings.
-
-The site people see today is still the Wix page at `https://www.baacinc.com/`. It stays that way until you do the steps below, in order.
+The site is served by GitHub Pages at `https://www.baacinc.com/`.
 
 Do the GitHub steps before you change DNS. GitHub's own instructions say to attach the domain in the repository first. If the DNS is pointed at GitHub before the repository knows about the domain, someone else could host a page on that name.
 
