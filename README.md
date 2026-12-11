@@ -62,6 +62,4 @@ To add one, copy `projects/cmcl-rink/` to `projects/<slug>/` and copy `assets/pr
 
 ## Deploy
 
-The site is served by GitHub Pages at <https://www.baacinc.com/>.
-
-Do that only after you have read the page and are happy with it. The steps are written for a person who does not spend the day in GitHub. The short version is: merge this work, turn on GitHub Pages with the Actions workflow, set the custom domain to `www.baacinc.com`, then change only the website DNS records at Wix. Leave the email records alone.
+The live site is served by GitHub Pages at <https://www.baacinc.com/>. A push to `main` runs `.github/workflows/deploy.yml` and publishes this repository. Email DNS is separate and is not changed by that workflow.
