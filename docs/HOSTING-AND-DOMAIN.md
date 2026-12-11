@@ -86,7 +86,7 @@ Wix may warn that the domain is no longer connected to a Wix site. That warning 
 
 ## 5. Walk the live page once
 
-- Phone: the bottom bar shows **Call** and **Send a note**. Call the number.
+- On a phone, open the menu and confirm **Send a project brief** or **Book a call** is there. The number stays off the page.
 - Computer: open a service, choose **Ask about this**, and confirm that service is selected in the brief.
 - Send a real test brief to yourself.
 - View the page source or the page information and confirm the address is `https://`.
