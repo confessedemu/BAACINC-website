@@ -7,3 +7,6 @@
 @media (min-width:390px){.profile-sec .hi-band{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.profile-sec .hi-band{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .profile-hero-pair.profile-hero-stack{grid-template-columns:1fr}.profile-hero-stack img{aspect-ratio:auto;height:auto;width:100%;object-fit:cover}.profile-hero figcaption small{display:block;margin-top:.15rem;font-size:.75rem;line-height:1.4;color:#4f6680}
+.kicker{font-size:.875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky-700)}
+.section-head p.kicker,.hero .kicker,.path-head .kicker{font-size:.875rem;font-weight:700;letter-spacing:.08em;color:var(--sky-700)}
+.profile-head .kicker{font-size:.8rem;font-weight:700;letter-spacing:.12em}
