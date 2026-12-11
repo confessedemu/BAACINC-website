@@ -114,8 +114,14 @@
   color: #0b243d;
   border-top: 1px solid #dbe5ef;
 }
+.site-header .brand,
+.site-header .site-lines,
 .site-footer .site-lines,
-.site-footer .brand { color: #0b243d; }
+.site-footer .brand { color: #1769b8; }
+.site-header .brand:hover,
+.site-header .brand:hover .site-lines,
+.site-footer .brand:hover,
+.site-footer .brand:hover .site-lines { color: #114373; }
 .footer-links a { color: #114373; }
 .footer-links a:hover { color: #1769b8; }
 .legal { color: #344b63; border-top-color: #dbe5ef; }
