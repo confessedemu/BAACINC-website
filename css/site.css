@@ -11,3 +11,4 @@
 .section-head p.kicker,.hero .kicker,.path-head .kicker{font-size:.875rem;font-weight:700;letter-spacing:.08em;color:var(--sky-700)}
 .profile-head .kicker{font-size:.8rem;font-weight:700;letter-spacing:.12em}
 @media (min-width:960px){.path-head{display:block}.path-head .kicker{margin:0 0 .65rem}}
+@media (min-width:960px){.section{padding-block:4.5rem}.section-white+.section-white{padding-top:0}.hero{padding-bottom:3rem}.hero-steps{border-bottom:0}}
