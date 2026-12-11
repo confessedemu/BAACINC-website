@@ -8,8 +8,8 @@ The site is static. There is no hosting bill from GitHub Pages for a public repo
 
 - Open GitHub → this repository → Security, and the Pull requests list. Read Dependabot updates and any security alerts. Merge the ones that are routine version bumps after the check is green. Ask for help before merging something you do not understand.
 - Open the link-check workflow under Actions. If it failed, an issue titled "Link check failed" should be open. Fix the link or, if the link is the LinkedIn profile that still needs confirming, leave the exclusion in `lychee.toml` in place.
-- On a computer and on a phone, open the live site once it is published. Confirm the menu, the service switcher, **Call 1.587.501.9612**, and **Send a note**. Send yourself a test brief and confirm it arrives at michael.brown@baacinc.com.
-- Confirm the phone number and the email address on the page still match the ones you answer.
+- On a computer and on a phone, open the live site once it is published. Confirm the menu, the service switcher, and **Send a project brief**. Send yourself a test brief and confirm it arrives at michael.brown@baacinc.com.
+- Confirm the email address on the page is still the one you answer.
 
 ## Every quarter
 

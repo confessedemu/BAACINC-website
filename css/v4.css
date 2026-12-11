@@ -53,9 +53,8 @@
 
 /* 2. Hero action button (was the yellow tag). A real secondary button:
    Marigold pill, Ink text (8.67:1), arrow in a small Ink disc, 44px high, shown at
-   every width. It stays smaller and lighter than the sky-blue "Book a 20-minute
-   project call" button (48px, solid blue, full width on phones), so the call
-   button remains the main action. */
+   every width. It stays smaller and lighter than the sky-blue "Send a project
+   brief" button, so that brief button remains the main action. */
 a.hero-tag {
   position: absolute;
   z-index: 2;
