@@ -1,10 +1,3 @@
-@font-face {
-  font-family: Raleway;
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../fonts/raleway-latin-600.woff2") format("woff2");
-}
 
 @font-face {
   font-family: "Plus Jakarta Sans";
@@ -233,7 +226,8 @@ a {
   min-width: 96px;
   overflow: visible;
   color: var(--sky-600);
-  font-family: Raleway, system-ui, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
   font-size: 1.375rem;
   font-weight: 600;
   font-synthesis: weight;
