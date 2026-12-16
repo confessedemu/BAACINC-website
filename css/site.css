@@ -6,3 +6,112 @@
 .profile-render-pair{margin-top:clamp(0.75rem,2vw,1.25rem)}.profile-gallery figcaption small{display:block;margin-top:.15rem;font-size:.75rem;line-height:1.4;color:#4f6680}.profile-sec .case-download{margin:1.25rem 0 0}
 
 @media (min-width:640px){.profile-gallery.interiors5{grid-template-columns:repeat(6,minmax(0,1fr))}.profile-gallery.interiors5 figure{grid-column:span 2}.profile-gallery.interiors5 figure:nth-child(4){grid-column:2/span 2}.profile-gallery.interiors5 figure:nth-child(5){grid-column:4/span 2}}
+
+/* Prince Rupert Deep Energy Retrofit layout. Scoped to this page. */
+.page-retrofit .profile{background:var(--sky-50);padding-top:0}
+.page-retrofit .retrofit-intro{background:linear-gradient(180deg,#fff 0%,var(--sky-50) 100%);padding:clamp(1.75rem,4vw,2.75rem) 0 0.25rem}
+.page-retrofit .profile-head{max-width:none}
+.page-retrofit .profile-head h1{max-width:16em;font-size:clamp(2.25rem,1.4rem + 2.8vw,4rem);line-height:1.05}
+.page-retrofit .profile-head h1::after{content:none}
+.page-retrofit .profile-outcome{max-width:48rem;margin-top:1rem;font-size:clamp(1.05rem,0.95rem + 0.4vw,1.3125rem);line-height:1.55;color:#4f6680}
+.page-retrofit .retrofit-hero{margin:clamp(1.35rem,3vw,2.25rem) 0 0}
+.page-retrofit .retrofit-hero picture,.page-retrofit .retrofit-planned picture,.page-retrofit .retrofit-ba picture,.page-retrofit .retrofit-diagram picture{display:block}
+.page-retrofit .retrofit-hero img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:62% 50%;border-radius:18px}
+.page-retrofit .retrofit-hero figcaption{margin:0.75rem 0 0;max-width:none;font-size:0.9375rem;line-height:1.45;color:#4f6680}
+.page-retrofit .retrofit-strip{margin-top:clamp(2rem,4.5vw,3.5rem);background:linear-gradient(120deg,var(--sky-600) 0%,var(--sky-500) 100%);color:#fff;padding:clamp(1.75rem,4vw,2.75rem) 0}
+.page-retrofit .retrofit-strip-grid{display:grid;grid-template-columns:1fr;gap:0.9rem}
+.page-retrofit .retrofit-strip-card{min-width:0;background:rgba(10,45,90,0.16);border:1px solid rgba(255,255,255,0.35);border-radius:16px;padding:clamp(1.05rem,2vw,1.65rem) clamp(1.05rem,2vw,1.75rem)}
+.page-retrofit .retrofit-strip p{max-width:none;margin:0}
+.page-retrofit .retrofit-strip-num{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:0.35em;row-gap:0.12em;font-family:var(--serif);font-weight:800;font-size:clamp(1.85rem,4.6vw,3.5rem);line-height:1.05;letter-spacing:-0.02em;color:#fff}
+.page-retrofit .retrofit-strip-value{min-width:0}
+.page-retrofit .retrofit-arrow{color:var(--marigold)}
+.page-retrofit .retrofit-strip-unit{font-family:var(--sans);font-weight:600;font-size:0.42em;letter-spacing:0;line-height:1.2}
+.page-retrofit .retrofit-pill{display:inline-flex;align-items:center;max-width:100%;margin-top:0.85rem;padding:0.3rem 0.75rem;border-radius:999px;background:#fff;color:var(--sky-800);font-weight:600;font-size:clamp(0.85rem,1.5vw,1rem);line-height:1.3}
+.page-retrofit .retrofit-pill-gold{background:var(--marigold);color:var(--ink)}
+.page-retrofit .retrofit-ba{margin-top:clamp(2.25rem,5vw,4rem)}
+.page-retrofit .retrofit-ba > h2,.page-retrofit .profile-sec > h2{margin:0 0 1rem;padding-top:0;font-size:clamp(1.7rem,1.2rem + 1.5vw,2.375rem);line-height:1.12;letter-spacing:-0.02em}
+.page-retrofit .retrofit-ba-grid,.page-retrofit .retrofit-planned{display:grid;grid-template-columns:1fr;gap:1.25rem;min-width:0}
+.page-retrofit .retrofit-ba-grid > *,.page-retrofit .retrofit-planned > *,.page-retrofit .retrofit-strip-grid > *,.page-retrofit .retrofit-split > *,.page-retrofit .stats > *,.page-retrofit .profile-gallery > *{min-width:0}
+.page-retrofit .retrofit-ba figure,.page-retrofit .retrofit-planned figure{margin:0;min-width:0}
+.page-retrofit .retrofit-ba-frame{position:relative}
+.page-retrofit .retrofit-ba img,.page-retrofit .retrofit-planned img{display:block;width:100%;height:auto;border-radius:14px;object-fit:cover}
+.page-retrofit .retrofit-ba img{aspect-ratio:1400/667}
+.page-retrofit .retrofit-badge{position:absolute;z-index:1;left:0.7rem;top:0.7rem;padding:0.28rem 0.75rem;border-radius:999px;background:#fff;color:var(--sky-950);font-size:0.875rem;font-weight:600;line-height:1.2}
+.page-retrofit .retrofit-badge-after{background:var(--sky-600);color:#fff}
+.page-retrofit .retrofit-ba figcaption,.page-retrofit .retrofit-planned figcaption{margin:0.6rem 0 0;padding:0;border:0;background:transparent;font-size:1rem;font-weight:600;line-height:1.4;color:var(--sky-950)}
+.page-retrofit .retrofit-planned figcaption small,.page-retrofit .profile-gallery figcaption small{display:block;margin-top:0.15rem;font-size:0.8125rem;font-weight:400;line-height:1.4;color:#4f6680}
+.page-retrofit .retrofit-credit{margin:0.9rem 0 0;max-width:none;font-size:0.875rem;line-height:1.45;color:#4f6680}
+.page-retrofit .profile-facts{grid-template-columns:1fr 1fr;gap:0.85rem 1.25rem;margin-top:1.35rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.page-retrofit .profile-facts > div{display:block;min-width:0;padding:0;border-bottom:0}
+.page-retrofit .profile-facts > div:last-child{grid-column:1 / -1}
+.page-retrofit .profile-facts dt{margin:0 0 0.2rem;padding:0;color:var(--sky-600)}
+.page-retrofit .profile-sec{display:block}
+.page-retrofit .profile-sec > div{max-width:none}
+.page-retrofit .profile-sec p{max-width:62rem}
+.page-retrofit .retrofit-split .profile-sec p,.page-retrofit .retrofit-strip p{max-width:none}
+.page-retrofit .stats-note{max-width:62rem}
+.page-retrofit .retrofit-band{background:#fff;margin-top:clamp(2.25rem,5vw,4rem);padding:clamp(2rem,4.5vw,3.25rem) 0}
+.page-retrofit .retrofit-band .profile-sec{padding-top:0}
+.page-retrofit .retrofit-split{display:grid;gap:2.25rem}
+.page-retrofit .retrofit-split .profile-sec{padding-top:0}
+.page-retrofit .retrofit-split ul{list-style:none;margin:0.85rem 0 0;padding-left:0}
+.page-retrofit .retrofit-split li{position:relative;margin:0 0 0.7rem;padding-left:1.45rem}
+.page-retrofit .retrofit-split li::before{content:"";position:absolute;left:0;top:0.55em;width:0.5rem;height:0.5rem;border-radius:50%;background:var(--marigold);box-shadow:0 0 0 3px #fdebc4}
+.page-retrofit .retrofit-diagram-wrap{margin-top:clamp(2.25rem,5vw,4rem)}
+.page-retrofit .retrofit-diagram{margin:0;width:auto;max-width:100%}
+.page-retrofit .retrofit-diagram img{border:1px solid var(--line);border-radius:14px;background:#fff}
+.page-retrofit .stat{background:var(--sky-50);border:1px solid var(--line);border-top:4px solid var(--sky-600);border-radius:14px;padding:1.15rem 1.1rem 1rem}
+.page-retrofit .stat-n{font-family:var(--serif);font-weight:800;color:var(--sky-600);font-size:clamp(1.35rem,1.6vw,1.85rem);overflow-wrap:break-word}
+.page-retrofit .stat-u{color:var(--sky-950)}
+.page-retrofit .stat-sub{color:var(--sky-800)}
+.page-retrofit .retrofit-planned{margin-top:0.35rem}
+.page-retrofit .profile-gallery figure{border:0;border-radius:0;background:transparent;overflow:visible}
+.page-retrofit .profile-gallery img{border-radius:14px}
+.page-retrofit .profile-gallery figcaption{padding:0.55rem 0 0;border:0;background:transparent}
+.page-retrofit .profile-gallery.interiors5{grid-template-columns:1fr 1fr}
+.page-retrofit .profile-gallery.interiors5 figure{grid-column:auto}
+.page-retrofit .retrofit-shots{grid-template-columns:1fr 1fr}
+.page-retrofit .retrofit-shots figure:nth-child(4) img{object-position:22% center}
+.page-retrofit .profile-gallery.interiors5 figure:nth-child(1) img,.page-retrofit .profile-gallery.interiors5 figure:nth-child(2) img{object-position:center 40%}
+.page-retrofit .profile-gallery.interiors5 figure:nth-child(3) img,.page-retrofit .profile-gallery.interiors5 figure:nth-child(5) img{object-position:center 50%}
+.page-retrofit .profile-gallery.interiors5 figure:nth-child(4) img{object-position:center 42%}
+.page-retrofit .case-download .button{max-width:100%;height:auto;white-space:normal;text-align:center}
+.page-retrofit .profile-cta{background:linear-gradient(120deg,var(--sky-600) 0%,var(--sky-500) 100%);border-top:0}
+.page-retrofit .profile-cta h2,.page-retrofit .profile-cta p,.page-retrofit .profile-cta .profile-next{color:#fff}
+.page-retrofit .profile-cta .button{background:var(--marigold);border-color:var(--marigold);color:var(--ink);box-shadow:none}
+.page-retrofit .profile-cta .button:hover{background:#e5a11f;border-color:#e5a11f;color:var(--ink)}
+@media (min-width:768px){
+  .page-retrofit .retrofit-hero img{aspect-ratio:16/9;object-position:center center}
+  .page-retrofit .retrofit-ba-grid{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .page-retrofit .retrofit-planned{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+  .page-retrofit .retrofit-planned img{height:clamp(12rem,20vw,19rem);object-fit:cover}
+  .page-retrofit .retrofit-planned figure:last-child img{object-position:58% 50%}
+  .page-retrofit .profile-gallery.interiors5{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .page-retrofit .profile-gallery.interiors5 figure{grid-column:span 2}
+  .page-retrofit .profile-gallery.interiors5 figure:nth-child(4),.page-retrofit .profile-gallery.interiors5 figure:nth-child(5){grid-column:span 3}
+}
+@media (min-width:900px){
+  .page-retrofit .retrofit-strip-grid{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .page-retrofit .retrofit-diagram{margin-left:0;width:auto;max-width:100%}
+  .page-retrofit .profile-facts{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 1.25rem}
+  .page-retrofit .profile-facts > div:last-child{grid-column:auto}
+  .page-retrofit .retrofit-split{grid-template-columns:minmax(16rem,22rem) minmax(0,1fr);gap:2rem 4.5rem;align-items:start}
+  .page-retrofit .retrofit-shots{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:699px){
+  .page-retrofit .profile .stats{grid-template-columns:1fr}
+  .page-retrofit .stat{border-top:1px solid var(--line);border-left:4px solid var(--sky-600)}
+}
+@media (min-width:700px) and (max-width:1099px){
+  .page-retrofit .profile .stats,.page-retrofit .profile .stats-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1100px){
+  .page-retrofit .profile .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .page-retrofit .profile .stats-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:767px){
+  .page-retrofit .profile-gallery.interiors5 figure:nth-child(-n+3){grid-column:1 / -1}
+}
+@media (max-width:640px){
+  .page-retrofit .case-download .button{width:100%}
+}
